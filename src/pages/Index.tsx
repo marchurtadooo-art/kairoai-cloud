@@ -1,20 +1,26 @@
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
+import PortfolioSection from "@/components/PortfolioSection";
 import WhyAISection from "@/components/WhyAISection";
 import ServicesSection from "@/components/ServicesSection";
+import TestimonialsSection from "@/components/TestimonialsSection";
 import AboutSection from "@/components/AboutSection";
 import DiagnosisSection from "@/components/DiagnosisSection";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import SideDecoration from "@/components/SideDecoration";
 
 const Index = () => {
   return (
     <div className="min-h-screen bg-background">
+      <SideDecoration />
       <Navbar />
-      <main>
+      <main className="lg:mx-12">
         <HeroSection />
+        <PortfolioSection />
         <WhyAISection />
         <ServicesSection />
+        <TestimonialsSection />
         <AboutSection />
         <DiagnosisSection />
       </main>
