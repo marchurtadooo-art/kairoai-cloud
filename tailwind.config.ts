@@ -56,6 +56,10 @@ export default {
           light: "hsl(var(--gold-light))",
           dark: "hsl(var(--gold-dark))",
         },
+        silver: {
+          DEFAULT: "hsl(var(--silver))",
+          light: "hsl(var(--silver-light))",
+        },
         charcoal: {
           DEFAULT: "hsl(var(--charcoal))",
           light: "hsl(var(--charcoal-light))",
@@ -87,15 +91,39 @@ export default {
           "0%, 100%": { opacity: "0.5" },
           "50%": { opacity: "1" },
         },
+        pulseGlow: {
+          "0%, 100%": { 
+            opacity: "0.6",
+            boxShadow: "0 0 20px hsla(43, 74%, 49%, 0.3)"
+          },
+          "50%": { 
+            opacity: "1",
+            boxShadow: "0 0 40px hsla(43, 74%, 49%, 0.5)"
+          },
+        },
+        orbFloat: {
+          "0%, 100%": { transform: "translate(0, 0) scale(1)", opacity: "0.4" },
+          "25%": { transform: "translate(30px, -30px) scale(1.1)", opacity: "0.6" },
+          "50%": { transform: "translate(60px, 0) scale(1)", opacity: "0.4" },
+          "75%": { transform: "translate(30px, 30px) scale(0.9)", opacity: "0.5" },
+        },
+        marqueeY: {
+          "0%": { transform: "translateY(0)" },
+          "100%": { transform: "translateY(-50%)" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
         float: "float 6s ease-in-out infinite",
         glow: "glow 3s ease-in-out infinite",
+        pulseGlow: "pulseGlow 2s ease-in-out infinite",
+        orbFloat: "orbFloat 20s ease-in-out infinite",
+        marqueeY: "marqueeY 30s linear infinite",
       },
       backgroundImage: {
         'gradient-gold': 'linear-gradient(135deg, hsl(43, 74%, 49%) 0%, hsl(35, 80%, 45%) 100%)',
+        'gradient-metallic': 'linear-gradient(135deg, hsl(43, 74%, 49%) 0%, hsl(220, 10%, 70%) 50%, hsl(43, 80%, 60%) 100%)',
         'gradient-dark': 'linear-gradient(180deg, hsl(240, 10%, 4%) 0%, hsl(240, 10%, 8%) 100%)',
         'gradient-radial-gold': 'radial-gradient(ellipse at 50% 0%, hsla(43, 74%, 49%, 0.15) 0%, transparent 50%)',
       },

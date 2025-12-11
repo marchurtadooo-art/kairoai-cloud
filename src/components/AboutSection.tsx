@@ -1,9 +1,7 @@
-import { useScrollAnimation } from "@/hooks/useScrollAnimation";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, User } from "lucide-react";
+import { motion } from "framer-motion";
 
 const AboutSection = () => {
-  const { ref, isVisible } = useScrollAnimation();
-
   const highlights = [
     "+4 años de experiencia tecnológica",
     "Nativo digital, visión innovadora",
@@ -18,11 +16,12 @@ const AboutSection = () => {
       <div className="absolute bottom-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
 
       <div className="container mx-auto px-6 relative z-10">
-        <div
-          ref={ref}
-          className={`grid lg:grid-cols-2 gap-12 lg:gap-20 items-center transition-all duration-1000 ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-          }`}
+        <motion.div
+          initial={{ opacity: 0, y: 30, filter: "blur(10px)" }}
+          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.8 }}
+          className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center"
         >
           {/* Left: Content */}
           <div>
@@ -60,9 +59,41 @@ const AboutSection = () => {
             </div>
           </div>
 
-          {/* Right: Highlights Card */}
+          {/* Right: Portrait + Highlights Card */}
           <div className="relative">
-            <div className="glass-card rounded-3xl p-8 lg:p-10">
+            {/* Portrait Placeholder with glowing frame */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              className="relative mb-8"
+            >
+              <div className="aspect-square max-w-xs mx-auto rounded-2xl bg-gradient-to-br from-charcoal-light to-secondary overflow-hidden relative">
+                {/* Glowing border */}
+                <div className="absolute inset-0 rounded-2xl border-2 border-primary/30" />
+                <div className="absolute inset-0 rounded-2xl shadow-[0_0_60px_hsla(43,74%,49%,0.3)]" />
+                
+                {/* Placeholder icon */}
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center">
+                    <User className="w-12 h-12 text-primary/50" />
+                  </div>
+                </div>
+                
+                {/* Decorative gradient overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
+              </div>
+            </motion.div>
+
+            {/* Highlights Card */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: 0.3 }}
+              className="glass-card rounded-3xl p-8 lg:p-10"
+            >
               {/* Decorative corner accent */}
               <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-gold opacity-10 rounded-tr-3xl rounded-bl-3xl" />
               
@@ -72,18 +103,19 @@ const AboutSection = () => {
 
               <div className="space-y-5">
                 {highlights.map((item, index) => (
-                  <div
+                  <motion.div
                     key={item}
-                    className={`flex items-center gap-4 transition-all duration-500 ${
-                      isVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-4"
-                    }`}
-                    style={{ transitionDelay: `${300 + index * 100}ms` }}
+                    initial={{ opacity: 0, x: 20 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.5, delay: 0.4 + index * 0.1 }}
+                    className="flex items-center gap-4"
                   >
                     <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
                       <CheckCircle2 className="w-5 h-5 text-primary" />
                     </div>
                     <span className="text-foreground font-medium">{item}</span>
-                  </div>
+                  </motion.div>
                 ))}
               </div>
 
@@ -98,12 +130,12 @@ const AboutSection = () => {
                   <div className="text-muted-foreground text-sm mt-1">Sistemas activos</div>
                 </div>
               </div>
-            </div>
+            </motion.div>
 
             {/* Floating accent */}
             <div className="absolute -bottom-4 -right-4 w-24 h-24 bg-primary/20 rounded-full blur-2xl" />
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

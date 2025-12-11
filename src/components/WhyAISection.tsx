@@ -1,9 +1,7 @@
 import { Clock, TrendingDown, Zap } from "lucide-react";
-import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import { motion } from "framer-motion";
 
 const WhyAISection = () => {
-  const { ref, isVisible } = useScrollAnimation();
-
   const cards = [
     {
       icon: Clock,
@@ -31,11 +29,12 @@ const WhyAISection = () => {
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
       
       <div className="container mx-auto px-6">
-        <div
-          ref={ref}
-          className={`text-center mb-16 transition-all duration-1000 ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-          }`}
+        <motion.div
+          initial={{ opacity: 0, y: 30, filter: "blur(10px)" }}
+          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.8 }}
+          className="text-center mb-16"
         >
           <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
             ¿Por qué <span className="gold-text">IA</span> ahora?
@@ -43,20 +42,21 @@ const WhyAISection = () => {
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
             Las empresas que adoptan IA hoy liderarán el mercado mañana. No esperes más.
           </p>
-        </div>
+        </motion.div>
 
         <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
           {cards.map((card, index) => (
-            <div
+            <motion.div
               key={card.title}
-              className={`group glass-card rounded-2xl p-8 transition-all duration-700 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 ${
-                isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-              }`}
-              style={{ transitionDelay: `${index * 150}ms` }}
+              initial={{ opacity: 0, y: 40, filter: "blur(10px)" }}
+              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.6, delay: index * 0.15 }}
+              className="group glass-card rounded-2xl p-8"
             >
               {/* Icon Container */}
               <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors duration-300">
-                <card.icon className="w-7 h-7 text-primary" />
+                <card.icon className="w-7 h-7 text-primary icon-animate" />
               </div>
 
               {/* Content */}
@@ -69,7 +69,7 @@ const WhyAISection = () => {
 
               {/* Bottom accent line */}
               <div className="mt-6 h-0.5 w-0 bg-gradient-gold group-hover:w-full transition-all duration-500" />
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>

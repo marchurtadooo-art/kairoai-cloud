@@ -28,9 +28,12 @@ const Navbar = () => {
       }`}
     >
       <div className="container mx-auto px-6 flex items-center justify-between">
-        {/* Logo */}
-        <a href="#" className="flex items-center gap-2">
+        {/* Logo with Slogan */}
+        <a href="#" className="flex flex-col items-start">
           <span className="font-display text-2xl font-bold gold-text">KAI</span>
+          <span className="text-[10px] text-muted-foreground tracking-[0.25em] uppercase -mt-1">
+            Automatiza hoy. Lidera mañana.
+          </span>
         </a>
 
         {/* Desktop Navigation */}

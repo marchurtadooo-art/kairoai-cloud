@@ -1,12 +1,11 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { ArrowRight, CheckCircle, Loader2 } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
+import { motion } from "framer-motion";
 
 const DiagnosisSection = () => {
-  const { ref, isVisible } = useScrollAnimation();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     nombre: "",
@@ -48,11 +47,12 @@ const DiagnosisSection = () => {
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/10 rounded-full blur-3xl" />
 
       <div className="container mx-auto px-6 relative z-10">
-        <div
-          ref={ref}
-          className={`max-w-4xl mx-auto transition-all duration-1000 ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-          }`}
+        <motion.div
+          initial={{ opacity: 0, y: 30, filter: "blur(10px)" }}
+          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.8 }}
+          className="max-w-4xl mx-auto"
         >
           {/* Header */}
           <div className="text-center mb-12">
@@ -69,7 +69,13 @@ const DiagnosisSection = () => {
           </div>
 
           {/* Form Card */}
-          <div className="glass-card rounded-3xl p-8 md:p-12">
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="glass-card rounded-3xl p-8 md:p-12"
+          >
             <div className="grid lg:grid-cols-2 gap-10 lg:gap-16">
               {/* Benefits */}
               <div className="space-y-6">
@@ -78,16 +84,17 @@ const DiagnosisSection = () => {
                 </h3>
                 <div className="space-y-4">
                   {benefits.map((benefit, index) => (
-                    <div
+                    <motion.div
                       key={benefit}
-                      className={`flex items-start gap-3 transition-all duration-500 ${
-                        isVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-4"
-                      }`}
-                      style={{ transitionDelay: `${index * 100}ms` }}
+                      initial={{ opacity: 0, x: -20 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.5, delay: 0.3 + index * 0.1 }}
+                      className="flex items-start gap-3"
                     >
                       <CheckCircle className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
                       <span className="text-foreground/90">{benefit}</span>
-                    </div>
+                    </motion.div>
                   ))}
                 </div>
 
@@ -146,7 +153,7 @@ const DiagnosisSection = () => {
 
                 <Button
                   type="submit"
-                  variant="gold"
+                  variant="hero"
                   size="xl"
                   className="w-full"
                   disabled={isSubmitting}
@@ -169,8 +176,8 @@ const DiagnosisSection = () => {
                 </p>
               </form>
             </div>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       </div>
     </section>
   );
