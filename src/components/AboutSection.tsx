@@ -1,5 +1,6 @@
-import { CheckCircle2, User } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import { motion } from "framer-motion";
+import founderPortrait from "@/assets/founder-portrait.png";
 
 const AboutSection = () => {
   const highlights = [
@@ -61,7 +62,7 @@ const AboutSection = () => {
 
           {/* Right: Portrait + Highlights Card */}
           <div className="relative">
-            {/* Portrait Placeholder with glowing frame */}
+            {/* Portrait with glowing frame */}
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }}
@@ -69,20 +70,20 @@ const AboutSection = () => {
               transition={{ duration: 0.8, delay: 0.2 }}
               className="relative mb-8"
             >
-              <div className="aspect-square max-w-xs mx-auto rounded-2xl bg-gradient-to-br from-charcoal-light to-secondary overflow-hidden relative">
-                {/* Glowing border */}
-                <div className="absolute inset-0 rounded-2xl border-2 border-primary/30" />
-                <div className="absolute inset-0 rounded-2xl shadow-[0_0_60px_hsla(43,74%,49%,0.3)]" />
+              <div className="aspect-[3/4] max-w-xs mx-auto rounded-2xl overflow-hidden relative group">
+                {/* Glowing border effect */}
+                <div className="absolute inset-0 rounded-2xl border-2 border-primary/40 z-10" />
+                <div className="absolute inset-0 rounded-2xl shadow-[0_0_60px_hsla(43,74%,49%,0.3)] z-10" />
                 
-                {/* Placeholder icon */}
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center">
-                    <User className="w-12 h-12 text-primary/50" />
-                  </div>
-                </div>
+                {/* Image */}
+                <img 
+                  src={founderPortrait} 
+                  alt="Fundador de KAIRO AI" 
+                  className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                />
                 
                 {/* Decorative gradient overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent z-10" />
               </div>
             </motion.div>
 
