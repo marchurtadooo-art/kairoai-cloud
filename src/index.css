@@ -40,6 +40,8 @@
     --gold: 43 74% 49%;
     --gold-light: 43 80% 60%;
     --gold-dark: 43 70% 35%;
+    --silver: 220 10% 70%;
+    --silver-light: 220 10% 85%;
     --charcoal: 240 10% 4%;
     --charcoal-light: 240 10% 8%;
     --glass: 240 10% 10%;
@@ -47,6 +49,7 @@
 
     /* Gradients */
     --gradient-gold: linear-gradient(135deg, hsl(43, 74%, 49%) 0%, hsl(35, 80%, 45%) 100%);
+    --gradient-metallic: linear-gradient(135deg, hsl(43, 74%, 49%) 0%, hsl(220, 10%, 70%) 50%, hsl(43, 80%, 60%) 100%);
     --gradient-dark: linear-gradient(180deg, hsl(240, 10%, 4%) 0%, hsl(240, 10%, 8%) 100%);
     --gradient-glass: linear-gradient(135deg, hsla(240, 10%, 15%, 0.4) 0%, hsla(240, 10%, 10%, 0.2) 100%);
     --gradient-hero: radial-gradient(ellipse at 50% 0%, hsla(43, 74%, 49%, 0.15) 0%, transparent 50%);
@@ -87,9 +90,30 @@
 }
 
 @layer components {
+  /* Noise texture overlay */
+  .noise-bg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 0;
+  }
+
   .glass-card {
-    @apply backdrop-blur-xl border border-glass-border;
+    @apply backdrop-blur-xl border border-glass-border rounded-2xl;
     background: linear-gradient(135deg, hsla(240, 10%, 15%, 0.4) 0%, hsla(240, 10%, 10%, 0.2) 100%);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .glass-card:hover {
+    border-color: hsl(var(--primary) / 0.4);
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: 0 0 40px hsla(43, 74%, 49%, 0.15);
   }
 
   .glass-nav {
@@ -97,12 +121,60 @@
     background: hsla(240, 10%, 6%, 0.8);
   }
 
+  /* Metallic gradient text */
   .gold-text {
-    @apply bg-gradient-to-r from-primary to-gold-light bg-clip-text text-transparent;
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(43, 74%, 49%) 0%, hsl(220, 10%, 70%) 50%, hsl(43, 80%, 60%) 100%);
+    background-size: 200% 200%;
+    animation: shimmerGradient 4s ease-in-out infinite;
   }
 
   .gold-glow {
     box-shadow: var(--shadow-gold);
+  }
+
+  /* Pulsing button animation */
+  .pulse-glow {
+    animation: pulseGlow 2s ease-in-out infinite;
+  }
+
+  /* Shining button effect */
+  .shine-effect {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .shine-effect::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      hsla(43, 74%, 49%, 0.3),
+      transparent
+    );
+    animation: shineSlide 3s ease-in-out infinite;
+  }
+
+  /* Rotating gradient border */
+  .gradient-border {
+    position: relative;
+    background: hsl(var(--background));
+    z-index: 0;
+  }
+
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    background: linear-gradient(var(--gradient-angle, 0deg), hsl(43, 74%, 49%), hsl(220, 10%, 70%), hsl(43, 80%, 60%));
+    z-index: -1;
+    animation: rotateGradient 4s linear infinite;
   }
 
   .animate-fade-up {
@@ -137,6 +209,15 @@
     animation: shimmer 2s linear infinite;
     background-size: 200% 100%;
   }
+
+  /* Marquee animation for side decoration */
+  .marquee-vertical {
+    animation: marqueeVertical 30s linear infinite;
+  }
+
+  .marquee-vertical-reverse {
+    animation: marqueeVerticalReverse 30s linear infinite;
+  }
 }
 
 @layer utilities {
@@ -153,10 +234,12 @@
   from {
     opacity: 0;
     transform: translateY(30px);
+    filter: blur(10px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
+    filter: blur(0);
   }
 }
 
@@ -169,12 +252,29 @@
   }
 }
 
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(10px, -10px);
+  }
+  50% {
+    transform: translate(20px, 0);
+  }
+  75% {
+    transform: translate(10px, 10px);
+  }
+}
+
 @keyframes pulseGlow {
   0%, 100% {
-    opacity: 0.5;
+    opacity: 0.6;
+    box-shadow: 0 0 20px hsla(43, 74%, 49%, 0.3);
   }
   50% {
     opacity: 1;
+    box-shadow: 0 0 40px hsla(43, 74%, 49%, 0.5);
   }
 }
 
@@ -187,14 +287,95 @@
   }
 }
 
+@keyframes shimmerGradient {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes shineSlide {
+  0% {
+    left: -100%;
+  }
+  50%, 100% {
+    left: 100%;
+  }
+}
+
+@keyframes rotateGradient {
+  0% {
+    --gradient-angle: 0deg;
+  }
+  100% {
+    --gradient-angle: 360deg;
+  }
+}
+
+@keyframes marqueeVertical {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes marqueeVerticalReverse {
+  0% {
+    transform: translateY(-50%);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes orbFloat {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.4;
+  }
+  25% {
+    transform: translate(30px, -30px) scale(1.1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translate(60px, 0) scale(1);
+    opacity: 0.4;
+  }
+  75% {
+    transform: translate(30px, 30px) scale(0.9);
+    opacity: 0.5;
+  }
+}
+
 /* Scroll animations */
 .scroll-animate {
   opacity: 0;
   transform: translateY(40px);
+  filter: blur(10px);
   transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .scroll-animate.visible {
   opacity: 1;
   transform: translateY(0);
+  filter: blur(0);
+}
+
+/* Icon hover animation */
+.icon-animate {
+  transition: all 0.3s ease;
+}
+
+.group:hover .icon-animate {
+  transform: scale(1.2) rotate(5deg);
+}
+
+@property --gradient-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
 }

@@ -1,19 +1,13 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Sparkles } from "lucide-react";
+import { motion } from "framer-motion";
 
 const HeroSection = () => {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
-      {/* Background Effects */}
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20 noise-bg">
+      {/* Background gradient */}
       <div className="absolute inset-0 bg-gradient-radial-gold" />
       
-      {/* Animated Particles */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-3xl animate-float" />
-        <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-primary/5 rounded-full blur-3xl animate-float" style={{ animationDelay: "-3s" }} />
-        <div className="absolute top-1/2 right-1/3 w-64 h-64 bg-gold-light/10 rounded-full blur-3xl animate-glow" />
-      </div>
-
       {/* Grid Pattern Overlay */}
       <div 
         className="absolute inset-0 opacity-[0.02]"
@@ -26,27 +20,47 @@ const HeroSection = () => {
       <div className="container mx-auto px-6 relative z-10">
         <div className="max-w-4xl mx-auto text-center">
           {/* Badge */}
-          <div className="animate-fade-up inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card mb-8">
+          <motion.div 
+            initial={{ opacity: 0, y: 20, filter: "blur(10px)" }}
+            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            transition={{ duration: 0.6 }}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card mb-8"
+          >
             <Sparkles className="w-4 h-4 text-primary" />
             <span className="text-sm font-medium text-muted-foreground">
               Automatización Inteligente para Empresas
             </span>
-          </div>
+          </motion.div>
 
-          {/* Headline */}
-          <h1 className="animate-fade-up-delay-1 font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6">
+          {/* Headline with metallic gradient */}
+          <motion.h1 
+            initial={{ opacity: 0, y: 30, filter: "blur(10px)" }}
+            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            transition={{ duration: 0.8, delay: 0.1 }}
+            className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6"
+          >
             El Futuro de tu Empresa es{" "}
             <span className="gold-text">Automático</span>
-          </h1>
+          </motion.h1>
 
           {/* Subheadline */}
-          <p className="animate-fade-up-delay-2 text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed">
+          <motion.p 
+            initial={{ opacity: 0, y: 30, filter: "blur(10px)" }}
+            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed"
+          >
             Transformamos negocios mediante Inteligencia Artificial y Diseño Web de Alto Impacto. 
-            No es un gasto, es la inversión definitiva para recuperar tu tiempo.
-          </p>
+            Inversión en tiempo, no gasto.
+          </motion.p>
 
           {/* CTA Buttons */}
-          <div className="animate-fade-up-delay-3 flex flex-col sm:flex-row gap-4 justify-center items-center">
+          <motion.div 
+            initial={{ opacity: 0, y: 30, filter: "blur(10px)" }}
+            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            transition={{ duration: 0.8, delay: 0.3 }}
+            className="flex flex-col sm:flex-row gap-4 justify-center items-center"
+          >
             <Button variant="hero" size="xl" asChild>
               <a href="#diagnostico" className="group">
                 Solicitar Diagnóstico Gratuito
@@ -56,10 +70,15 @@ const HeroSection = () => {
             <Button variant="glass" size="xl" asChild>
               <a href="#servicios">Ver Servicios</a>
             </Button>
-          </div>
+          </motion.div>
 
           {/* Trust Indicators */}
-          <div className="animate-fade-up-delay-3 mt-16 flex flex-wrap items-center justify-center gap-8 text-muted-foreground">
+          <motion.div 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1, delay: 0.5 }}
+            className="mt-16 flex flex-wrap items-center justify-center gap-8 text-muted-foreground"
+          >
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
               <span className="text-sm">Respuesta en 24h</span>
@@ -72,7 +91,7 @@ const HeroSection = () => {
               <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
               <span className="text-sm">Sin Compromiso</span>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
 
