@@ -4,6 +4,7 @@ import { Input } from "@/components/ui/input";
 import { ArrowRight, CheckCircle, Loader2 } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 import { motion } from "framer-motion";
+import { supabase } from "@/integrations/supabase/client";
 
 const DiagnosisSection = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -18,16 +19,29 @@ const DiagnosisSection = () => {
     e.preventDefault();
     setIsSubmitting(true);
     
-    // Simulate form submission
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-    
-    toast({
-      title: "¡Solicitud enviada!",
-      description: "Nos pondremos en contacto contigo en las próximas 24 horas.",
-    });
-    
-    setFormData({ nombre: "", email: "", telefono: "", empresa: "" });
-    setIsSubmitting(false);
+    try {
+      const { error } = await supabase.functions.invoke("send-audit-request", {
+        body: formData,
+      });
+
+      if (error) throw error;
+
+      toast({
+        title: "¡Solicitud enviada!",
+        description: "Nos pondremos en contacto contigo en las próximas 24 horas.",
+      });
+      
+      setFormData({ nombre: "", email: "", telefono: "", empresa: "" });
+    } catch (error: any) {
+      console.error("Error:", error);
+      toast({
+        title: "Error al enviar",
+        description: "Hubo un problema. Por favor, intenta de nuevo.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
