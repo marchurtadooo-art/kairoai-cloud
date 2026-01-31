@@ -7,7 +7,7 @@ import TestimonialsSection from "@/components/TestimonialsSection";
 import AboutSection from "@/components/AboutSection";
 import DiagnosisSection from "@/components/DiagnosisSection";
 import Footer from "@/components/Footer";
-import WhatsAppButton from "@/components/WhatsAppButton";
+import AIAssistant from "@/components/AIAssistant";
 import SideDecoration from "@/components/SideDecoration";
 import AmbientOrbs from "@/components/AmbientOrbs";
 
@@ -27,7 +27,7 @@ const Index = () => {
         <DiagnosisSection />
       </main>
       <Footer />
-      <WhatsAppButton />
+      <AIAssistant />
     </div>
   );
 };
