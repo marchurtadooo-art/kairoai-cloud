@@ -24,6 +24,5 @@ export const QUICK_REPLIES: QuickReply[] = [
   { label: "Agendar llamada", message: "Quiero agendar una llamada con Marc Hurtado" },
 ];
 
-// TODO: Configure these URLs with your actual Calendly/Google Calendar booking links
-export const CALENDLY_URL = "https://calendly.com/marchurtado";
+export const CALENDLY_URL = "https://calendly.com/marchurtadooo/servicios-kairo-ai";
 export const GOOGLE_CALENDAR_BOOKING_URL = "";
